@@ -40,20 +40,74 @@ clock = pygame.time.Clock()
 
 
 # Тут опишите все классы игры.
-...
+class GameObject:
+    def__init__(self, position=None, body_color=None) -> None:
+    self._position = position
+    self._body_color = body_color
+    def draw(self):
+        pass
 
+
+
+class Apple(GameObject):
+    def__init__(self, position, body_color):
+    self._position = position
+    self._body_color = body_color
+    APPLE_COLOR = (255, 0, 0)
+    def randomize_position(self, randint, GRID_SIZE)
+    def draw(self):
+        rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
+        pygame.draw.rect(screen, self.body_color, rect)
+        pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
+
+
+class Snake(GameObject):
+    def__init__(self, lenght, positions, direction, next_direction, body_color, last):
+    self.lenght = lenght
+    self.positions = positions
+    self.direction = direction
+    self.next_direction = None
+    self.body_color = body_color
+    self.last = None
+    SNAKE_COLOR = (0, 255, 0)
+    def draw(self):
+        for position in self.positions[:-1]:
+            rect = (pygame.Rect(position, (GRID_SIZE, GRID_SIZE)))
+            pygame.draw.rect(screen, self.body_color, rect)
+            pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
+    def move():
+        head_rect = pygame.Rect(self.positions[0], (GRID_SIZE, GRID_SIZE))
+        pygame.draw.rect(screen, self.body_color, head_rect)
+        pygame.draw.rect(screen, BORDER_COLOR, head_rect, 1)
+
+    if self.last:
+        last_rect = pygame.Rect(self.last, (GRID_SIZE, GRID_SIZE))
+        pygame.draw.rect(screen, BOARD_BACKGROUND_COLOR, last_rect)
 
 def main():
     # Инициализация PyGame:
     pygame.init()
     # Тут нужно создать экземпляры классов.
-    ...
-
-    # while True:
-    #     clock.tick(SPEED)
-
+    snake = Snake()
+    apple = Apple()
+    apple.draw(screen)
+    while True:
+        clock.tick(SPEED)
+  
         # Тут опишите основную логику игры.
-        # ...
+        # handle_keys(snake)
+        snake.update_direction()
+        snake.move()
+        if snake.get_head_position() in snake.positions[1:]:
+            snake.reset()
+            apple.randomize_position()
+            apple.draw(screen)
+        if snake.get_head_position() == apple.position:
+            snake.length += 1
+            apple.randomize_position(snake.positions)
+            apple.draw(screen)
+        pygame.display.update()
+        snake.draw(screen)
 
 
 if __name__ == '__main__':
