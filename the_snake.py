@@ -42,34 +42,32 @@ clock = pygame.time.Clock()
 # Тут опишите все классы игры.
 class GameObject:
     def__init__(self, position, body_color):
-    self._position = position
-    self._body_color = body_color
+       self.position = position
+       self.body_color = body_color
+    
     def draw(self):
         pass
 
 
-
 class Apple(GameObject):
     def__init__(self, position, body_color):
-    self._position = position
-    self._body_color = body_color
+    self.position = position
+    self.body_color = body_color
     APPLE_COLOR = (255, 0, 0)
-    def randomize_position(self, randint, GRID_SIZE)
-    def draw(self):
+    def randomize_position(self):
+        max_x_cells = SCREEN_WIDTH // GRID_SIZE
+        max_y_cells = SCREEN_HEIGHT // GRID_SIZE
+        x_index = random.randint(0, max_x_cells - 1)
+        y_index = random.randint(0, max_y_cells - 1)
+        self.position = (x_index * GRID_SIZE, y_index * GRID_SIZE)     
+    def draw(self, screen):
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
 
 class Snake(GameObject):
-    def__init__(self, lenght, positions, direction, next_direction, body_color, last):
-    self.lenght = lenght
-    self.positions = positions
-    self.direction = direction
-    self.next_direction = None
-    self.body_color = body_color
-    self.last = None
-    SNAKE_COLOR = (0, 255, 0)
+    def__init__(self, lenght, positions, diretion, next_direction, body_color, last):
     def draw(self):
         for position in self.positions[:-1]:
             rect = (pygame.Rect(position, (GRID_SIZE, GRID_SIZE)))
