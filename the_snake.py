@@ -65,7 +65,7 @@ class Apple(GameObject):
 
     def randomize_position(self):
         """Устанавливает яблоку случайную позицию на поле"""
-        custom_x = randint(0, GRID_WIGTH - 1) * GRID_SIZE
+        custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
 
