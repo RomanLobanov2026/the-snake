@@ -100,13 +100,12 @@ class Snake(GameObject):
         current_head_position = self.get_head_position()
         dx, dy = self.direction
         new_head_direction = (
-          ( 
-            current_head_position[0]
-            + self.direction[0] * GRID_SIZE
-          ) % SCREEN_WIDTH,
-          ( current_head_current[1]
-            + self.direction[1] * GRID_SIZE
-          ) % SCREEN_HEIGHT
+        (current_head_position[0]
+        + self.direction[0] * GRID_SIZE
+        ) % SCREEN_WIDTH,
+        (current_head_current[1]
+        + self.direction[1] * GRID_SIZE
+        ) % SCREEN_HEIGHT
         )
         
         self.positions.insert(0, new_head_position)
