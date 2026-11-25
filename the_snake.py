@@ -59,10 +59,10 @@ class GameObject:
 
 
 class Apple(GameObject):
-    def__init__(self, position, body_color):
-    self.position = position
-    self.body_color = body_color
-    APPLE_COLOR = (255, 0, 0)
+    def __init__(self, position, body_color):
+        self.position = position
+        self.body_color = body_color
+        APPLE_COLOR = (255, 0, 0)
     def randomize_position(self):
         max_x_cells = SCREEN_WIDTH // GRID_SIZE
         max_y_cells = SCREEN_HEIGHT // GRID_SIZE
