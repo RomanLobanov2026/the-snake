@@ -41,20 +41,18 @@ clock = pygame.time.Clock()
 
 # Тут опишите все классы игры.
 class GameObject:
-    """
-    Базовый класс для игровых объектов
-    """
+    
+    """Базовый класс для игровых объектов"""
     def __init__(self, body_color=BOARD_BACKGROUND_COLOR):
-        """
-        Инициализация объекта
-        """
+        
+        """Инициализация объекта"""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         self.body_color = body_color
     
     def draw(self):
-        """
-        Метод для отриовки
-        """
+        
+        """Метод для отрисовки"""
+        
         pass
 
 
