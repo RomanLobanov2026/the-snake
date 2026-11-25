@@ -117,12 +117,14 @@ class Snake(GameObject):
 
     def update_direction(self):
         """Обновляет текущее направление змейки"""
+
         if self.next_direction:
            self.direction = self_next.direction
            self.next_direction = None
 
     def draw(self, screen):
         """Отрисовывает змейку на игровом поле"""
+
         for position in self.positions[-1]:
             rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
