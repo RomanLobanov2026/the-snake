@@ -112,12 +112,8 @@ class Snake(GameObject):
 
     def update_direction(self):
         """Обновляет текущее направление змейки"""
-        if self.next_direction:
-            
-
+        if self.next_direction:            
             self.direction = self.next.direction
-
-
             self.next_direction = None
 
     def draw(self, screen):
