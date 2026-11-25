@@ -42,7 +42,7 @@ clock = pygame.time.Clock()
 # Тут опишите все классы игры.
 class GameObject:
     """Базовый класс для игровых объектов"""
-    
+
     def __init__(self, body_color=BOARD_BACKGROUND_COLOR):
         """Инициализация объекта"""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
@@ -58,16 +58,17 @@ class Apple(GameObject):
     Яблоко, появляющееся на игровом поле.
     Наследует от GameObject.
     """
-    
+
     def __init__(self):
         """Инициализирует яблоко"""
         super().__init__(APPLE_COLOR)
 
     def randomize_position(self):
         """Устанавливает яблоку случайную позицию на поле"""
-        custom_x = randint(0, GRID_WIGTH - 1) * GRID_SIZE
+        custom_x = randint(0, GRID_WIGHT - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
-        self.position = (custom_x,custom_y)     
+        self.position = (custom_x, custom_y)
+
     def draw(self):
         """Отрисовывает яблоко на игровом поле"""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
