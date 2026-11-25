@@ -102,11 +102,13 @@ class Snake(GameObject):
         new_head_direction = (
 
         (current_head_position[0] + self.direction[0]
+        
         * GRID_SIZE)
 
         % SCREEN_WIDTH,
 
         (current_head_current[1] + self.direction[1]
+        
         * GRID_SIZE)
         
         % SCREEN_HEIGHT)
