@@ -174,7 +174,6 @@ def main():
         clock.tick(SPEED)
 
         # Тут опишите основную логику игры.
-        # handle_keys(snake)
         snake.update_direction()
         snake.move()
         if snake.get_head_position() in snake.positions[1:]:
