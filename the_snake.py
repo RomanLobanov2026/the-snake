@@ -97,25 +97,18 @@ class Snake(GameObject):
 
     def move(self):
         """Перемещает змейку на одну ячейку в текущем направлении"""
-        current_head_position = self.get_head_position()
+        head_x, head_y = self.get_head_position()
         dx, dy = self.direction
-        new_head_direction = (
-
-        (current_head_position[0] + self.direction[0]
-        * GRID_SIZE)
-
-        % SCREEN_WIDTH,
-
-        (current_head_current[1] + self.direction[1]
-        * GRID_SIZE)
-        
-        % SCREEN_HEIGHT)
-
-        self.positions.insert(0)
-        self.last = self.positions[-1]
+        new_head = (
+            (head_x + dx * GRID_SIZE) % screen_width,
+            (head_y + dy * GRID_SIZE) % screen_height,
+        )
+        self.positions.insert(0, new_head)
 
         if len(self.positions) > self.length:
-            self.positions.pop()
+            self.last = self.positions.pop()
+        else:
+            self.last = None
 
     def update_direction(self):
         """Обновляет текущее направление змейки"""
