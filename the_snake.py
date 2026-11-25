@@ -130,7 +130,6 @@ class Snake(GameObject):
         Обновляет текущее направление змейки.
         """
         if self.next_direction:
-        self.direction = self.next_direction
         self.next_direction = None
 
     def draw(self, screen):
