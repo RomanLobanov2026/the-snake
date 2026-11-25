@@ -102,18 +102,16 @@ class Snake(GameObject):
         new_head_direction = (
 
         (current_head_position[0] + self.direction[0]
-        
         * GRID_SIZE)
 
         % SCREEN_WIDTH,
 
         (current_head_current[1] + self.direction[1]
-        
         * GRID_SIZE)
         
         % SCREEN_HEIGHT)
 
-        self.positions.insert(0, new_head_position)
+        self.positions.insert(0)
         self.last = self.positions[-1]
 
         if len(self.positions) > self.length:
@@ -121,14 +119,13 @@ class Snake(GameObject):
 
     def update_direction(self):
         """Обновляет текущее направление змейки"""
-
         if self.next_direction:
-           self.direction = self_next.direction
+           self.direction = self.next.direction
            self.next_direction = None
+
 
     def draw(self, screen):
         """Отрисовывает змейку на игровом поле"""
-
         for position in self.positions[-1]:
             rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
@@ -169,6 +166,8 @@ def handle_keys(game_object):
                 game_object.next_direction = LEFT
             elif event.key == pygame.K_RIGHT and game_object.direction != LEFT:
                 game_object.next_direction = RIGHT
+
+
 def main():
     # Инициализация PyGame:
     pygame.init()
