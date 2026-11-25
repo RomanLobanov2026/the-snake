@@ -41,7 +41,6 @@ clock = pygame.time.Clock()
 
 # Тут опишите все классы игры.
 class GameObject:
-
     """Базовый класс для игровых объектов"""
     def __init__(self, body_color=BOARD_BACKGROUND_COLOR):
 
