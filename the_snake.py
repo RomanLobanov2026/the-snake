@@ -172,7 +172,7 @@ def main():
     apple.draw(screen)
     while True:
         clock.tick(SPEED)
-  
+
         # Тут опишите основную логику игры.
         # handle_keys(snake)
         snake.update_direction()
