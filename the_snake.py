@@ -65,7 +65,7 @@ class Apple(GameObject):
 
     def randomize_position(self):
         """Устанавливает яблоку случайную позицию на поле"""
-        custom_x = randint(0, GRID_WIGHT - 1) * GRID_SIZE
+        custom_x = randint(0, GRID_WIGTH - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
 
@@ -77,6 +77,11 @@ class Apple(GameObject):
 
 
 class Snake(GameObject):
+    """
+    Змейка, появляющаяся на игровом поле.
+    Наследует от GameObject.
+    """
+
     def __init__(self):
         """Инициализирует змейку"""
         super().__init__(SNAKE_COLOR)
@@ -86,7 +91,7 @@ class Snake(GameObject):
         self.next_direction = None
         self.last = None
 
-    def get_head_position(self) -> tuple:
+    def get_head_position(self):
         """Возвращает позицию головы змейки"""
         return self.positions[0]
 
