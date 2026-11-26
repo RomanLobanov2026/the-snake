@@ -59,7 +59,7 @@ class Apple(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self, body_color=APPLE_COLOR):
+    def __init__(self, positions, body_color=APPLE_COLOR):
         """Инициализирует яблоко"""
         super().__init__(APPLE_COLOR)
 
@@ -73,6 +73,7 @@ class Apple(GameObject):
         """Отрисовывает яблоко на игровом поле"""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
+        pygame.draw.rect(screen, self.body_color, rect, 1)
 
 
 class Snake(GameObject):
