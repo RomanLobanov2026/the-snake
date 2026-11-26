@@ -59,7 +59,7 @@ class Apple(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self, positions, body_color):
+    def __init__(self, positions, body_color=APPLE_COLOR):
         """Инициализирует яблоко"""
         super().__init__(APPLE_COLOR)
 
@@ -82,7 +82,7 @@ class Snake(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self, positions, body_color):
+    def __init__(self, positions, body_color=SNAKE_COLOR):
         """Инициализирует змейку"""
         super().__init__(body_color)
         self.length = 1
