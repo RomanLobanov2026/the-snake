@@ -81,7 +81,7 @@ class Snake(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self, positions=body_color):
+    def __init__(self, positions):
         """Инициализирует змейку"""
         super().__init__(SNAKE_COLOR)
         self.length = 1
