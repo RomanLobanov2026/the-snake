@@ -62,8 +62,6 @@ class Apple(GameObject):
     def __init__(self, positions, body_color=APPLE_COLOR):
         """Инициализирует яблоко"""
         super().__init__(APPLE_COLOR)
-        self.position = position
-        self.body_color = body_color
 
     def randomize_position(self):
         """Устанавливает яблоку случайную позицию на поле"""
