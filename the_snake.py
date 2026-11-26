@@ -83,7 +83,7 @@ class Snake(GameObject):
 
     def __init__(self, positions, body_color=SNAKE_COLOR):
         """Инициализирует змейку"""
-        super().__init__(SNAKE_COLOR)
+        super().__init__(body_color)
         self.length = 1
         self.positions = [self.position]
         self.direction = RIGHT
@@ -112,7 +112,7 @@ class Snake(GameObject):
     def update_direction(self):
         """Обновляет текущее направление змейки"""
         if self.next_direction:
-            self.direction = self.next.direction
+            self.direction = self.next_direction
             self.next_direction = None
 
     def draw(self, screen):
