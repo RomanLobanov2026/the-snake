@@ -59,17 +59,17 @@ class Apple(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self, positions, body_color=APPLE_COLOR):
+    def __init__(self, positions, body_color):
         """Инициализирует яблоко"""
         super().__init__(APPLE_COLOR)
 
-    def randomize_position(self):
+    def randomize_position(self, positions):
         """Устанавливает яблоку случайную позицию на поле"""
         custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
 
-    def draw(self):
+    def draw(self, positions):
         """Отрисовывает яблоко на игровом поле"""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
@@ -82,7 +82,7 @@ class Snake(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self, positions, body_color=SNAKE_COLOR):
+    def __init__(self, positions, body_color):
         """Инициализирует змейку"""
         super().__init__(body_color)
         self.length = 1
@@ -91,7 +91,7 @@ class Snake(GameObject):
         self.next_direction = None
         self.last = None
 
-    def get_head_position(self):
+    def get_head_position(self, positions):
         """Возвращает позицию головы змейки"""
         return self.positions[0]
 
