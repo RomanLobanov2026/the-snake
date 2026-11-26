@@ -85,7 +85,7 @@ class Snake(GameObject):
         """Инициализирует змейку"""
         super().__init__(SNAKE_COLOR)
         self.length = 1
-        self.position = self.position
+        self.positions = [self.position]
         self.direction = RIGHT
         self.next_direction = None
         self.last = None
