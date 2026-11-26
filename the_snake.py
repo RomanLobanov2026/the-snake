@@ -73,7 +73,6 @@ class Apple(GameObject):
         """Отрисовывает яблоко на игровом поле"""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
-        pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
 
 class Snake(GameObject):
@@ -82,7 +81,7 @@ class Snake(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self):
+    def __init__(self, positions):
         """Инициализирует змейку"""
         super().__init__(SNAKE_COLOR)
         self.length = 1
