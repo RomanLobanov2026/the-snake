@@ -59,15 +59,16 @@ class Apple(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self, position, body_color=APPLE_COLOR):
+    def __init__(self):
         """Инициализирует яблоко"""
-        super().__init__(body_color)
+        super().__init__
 
     def randomize_position(self, randint):
         """Устанавливает яблоку случайную позицию на поле"""
         custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
+        self.randomize_position
 
     def draw(self, position):
         """Отрисовывает яблоко на игровом поле"""
@@ -82,9 +83,9 @@ class Snake(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self, position, body_color=SNAKE_COLOR):
+    def __init__(self):
         """Инициализирует змейку"""
-        super().__init__(body_color)
+        super().__init__
         self.length = 1
         self.positions = [self.position]
         self.direction = RIGHT
