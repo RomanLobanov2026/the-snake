@@ -62,13 +62,13 @@ class Apple(GameObject):
     def __init__(self):
         """Инициализирует яблоко"""
         super().__init__
+        self.randomize_position
 
     def randomize_position(self, randint):
         """Устанавливает яблоку случайную позицию на поле"""
         custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
-        self.randomize_position
 
     def draw(self, position):
         """Отрисовывает яблоко на игровом поле"""
