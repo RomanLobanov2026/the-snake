@@ -136,7 +136,7 @@ class Snake(GameObject):
         """Сбрасывает змейку в начальное состояние"""
         # Сбросить змейку в начальное состояние, повторно вызывая конструктор
         self.__init__()
-        self.direction = choice([RIGHT, LEFT, UP, DOWN])
+        self.direction = ([RIGHT, LEFT, UP, DOWN])
         # Очистить экран
         screen.fill(BOARD_BACKGROUND_COLOR)
 
