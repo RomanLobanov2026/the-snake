@@ -43,7 +43,7 @@ class GameObject:
 
     def __init__(self):
         """Инициализация объекта"""
-        self.position = SCREEN_CENTER
+        self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         self.body_color = body_color
 
     def draw(self):
