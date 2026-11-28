@@ -94,7 +94,7 @@ class Snake(GameObject):
         """Возвращает позицию головы змейки"""
         return self.positions[0]
 
-    def move(self, SCREEN_WIDTH, SCREEN_HEIGHT):
+    def move(self):
         """Перемещает змейку на одну ячейку в текущем направлении"""
         head_x, head_y = self.get_head_position()
         dx, dy = self.direction
