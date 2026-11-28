@@ -61,7 +61,7 @@ class Apple(GameObject):
 
     def __init__(self):
         """Инициализирует яблоко"""
-        super().random.randint
+        super().__init__(body_color)
         self.randomize_position
 
     def randomize_position(self, randint):
