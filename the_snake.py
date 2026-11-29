@@ -118,7 +118,7 @@ class Snake(GameObject):
     def draw(self, screen):
         """Отрисовывает змейку на игровом поле"""
         for position in self.positions[-1]:
-            rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
+            rect = pygame.Rect(left, top, width, height)
             pygame.draw.rect(screen, self.body_color, rect)
             pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
