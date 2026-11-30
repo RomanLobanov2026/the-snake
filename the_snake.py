@@ -115,10 +115,10 @@ class Snake(GameObject):
             self.direction = self.next_direction
             self.next_direction = None
 
-    def draw(self, screen):
+    def draw(self):
         """Отрисовывает змейку на игровом поле"""
-        for position in self.positions[-1]:
-            rect = pygame.Rect((-1; 0), (0; -1), (0; 1), (1; 0))
+        for position in self.positions[:-1]:
+            rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
             pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
 
