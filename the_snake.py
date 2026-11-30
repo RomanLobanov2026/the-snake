@@ -68,9 +68,9 @@ class Apple(GameObject):
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
 
-    def draw(self, position):
+    def draw(self):
         """Отрисовывает яблоко на игровом поле"""
-        rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
+        rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, self.body_color, rect, 1)
 
