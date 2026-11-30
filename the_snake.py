@@ -167,18 +167,18 @@ def main():
     snake = Snake()
     apple = Apple()
     apple.draw(screen)
-    
+   
     while True:
         clock.tick(SPEED)
         handle_keys(snake)
         snake.update_direction()
         snake.move()
-        
+
         if snake.get_head_position() in snake.positions[1:]:
             snake.reset()
             apple.randomize_position()
             apple.draw(screen)
-            
+
         if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position(snake.positions)
