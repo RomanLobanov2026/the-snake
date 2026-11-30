@@ -167,7 +167,7 @@ def main():
     snake = Snake()
     apple = Apple()
     apple.draw(screen)
-   
+ 
     while True:
         clock.tick(SPEED)
         handle_keys(snake)
