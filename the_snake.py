@@ -69,7 +69,6 @@ class Apple(GameObject):
         self.position = (custom_x, custom_y)
 
     def draw(self):
-        """Отрисовывает яблоко на игровом поле"""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
@@ -116,7 +115,6 @@ class Snake(GameObject):
             self.next_direction = None
 
     def draw(self):
-        """Отрисовывает змейку на игровом поле"""
         for position in self.positions[:-1]:
             rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
