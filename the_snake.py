@@ -160,7 +160,7 @@ def handle_keys(game_object):
 
 
 def main():
-    """Основная функция игры"""
+    """Запускает основной цикл игры"""
     # Инициализация PyGame:
     pygame.init()
     # Тут нужно создать экземпляры классов.
@@ -169,8 +169,7 @@ def main():
     apple.draw(screen)
     while True:
         clock.tick(SPEED)
-
-        # Тут опишите основную логику игры.
+        handle_keys(snake)
         snake.update_direction()
         snake.move()
         if snake.get_head_position() in snake.positions[1:]:
