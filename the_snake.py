@@ -44,7 +44,6 @@ class GameObject:
     def __init__(self, body_color=None):
         """Инициализация класса"""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-        self.body_color = body_color
 
     def draw(self):
         """Метод для отрисовки"""
