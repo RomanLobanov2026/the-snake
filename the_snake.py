@@ -168,7 +168,7 @@ def main():
     # Тут нужно создать экземпляры классов.
     snake = Snake()
     apple = Apple()
-    apple.draw(screen)
+    apple.draw()
 
     while True:
         clock.tick(SPEED)
