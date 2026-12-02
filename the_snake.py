@@ -42,7 +42,7 @@ class GameObject:
     """Базовый класс для игровых объектов"""
 
     def __init__(self, body_color=None):
-        """Инициализация объекта"""
+        """Инициализация класса"""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         self.body_color = None
 
