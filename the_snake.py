@@ -117,7 +117,7 @@ class Snake(GameObject):
             self.next_direction = None
 
 #   Метод draw класса Snake
-#   def draw(self):
+    def draw(self):
         """Отрисовка начальной позиции змейки"""
         for position in self.positions[:-1]:
             rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
