@@ -1,3 +1,4 @@
+import random
 import pygame
 
 # Константы для размеров поля и сетки:
@@ -27,6 +28,9 @@ SNAKE_COLOR = (0, 255, 0)
 # Скорость движения змейки:
 SPEED = 20
 
+# Инициализация PyGame:
+pygame.init()
+
 # Настройка игрового окна:
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
 
@@ -44,7 +48,7 @@ class GameObject:
     def __init__(self, body_color=None):
         """Инициализация класса"""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-        self.body_color = None
+        self.body_color = body_color
 
     def draw(self):
         """Метод для отрисовки"""
@@ -52,30 +56,31 @@ class GameObject:
 
 
 class Apple(GameObject):
-    """
     Яблоко, появляющееся на игровом поле.
     Наследует от GameObject.
     """
-    def __init__(self):
-        """
-        Инициализирует яблоко
-        """
-        super().__init__(APPLE_COLOR)
 
-    def randomize_position(self):
-        """
-        Устанавливает яблоку случайную позицию на поле.
-        """
-	    pass
+    def __init__(self):
+        """Инициализирует яблоко"""
+        super().__init__(APPLE_COLOR)
+        self.randomize_position()
+
+    def randomize_position(self, occupied_positions=None):
+        """Устанавливает яблоку случайную позицию на поле"""
+		if occupied_positions is None:
+			occupied_positions = []
+		while True:
+            custom_x = random.randint(0, GRID_WIDTH - 1) * GRID_SIZE
+            custom_y = random.randint(0, GRID_HEIGHT - 1) * GRID_SIZE
+			if (custom_x, custom_y) not in occupied_positions:
+                self.position = (custom_x, custom_y)
+				break
 
     def draw(self):
-        """
-        Отрисовывает яблоко на игровом поле.
-        """
+        """Отрисовка яблока"""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
-
 
 
 class Snake(GameObject):
