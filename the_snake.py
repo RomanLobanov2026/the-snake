@@ -56,24 +56,26 @@ class Apple(GameObject):
     Яблоко, появляющееся на игровом поле.
     Наследует от GameObject.
     """
-
     def __init__(self):
-        """Инициализирует яблоко"""
+        """
+        Инициализирует яблоко
+        """
         super().__init__(APPLE_COLOR)
-        self.randomize_position
 
-    def randomize_position(self, randint):
-        """Устанавливает яблоку случайную позицию на поле"""
-        custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
-        custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
-        self.position = (custom_x, custom_y)
+    def randomize_position(self):
+        """
+        Устанавливает яблоку случайную позицию на поле.
+        """
+	pass
 
-#   Метод draw класса Apple
-#   def draw(self):
-        """Отрисовка яблока"""
+    def draw(self):
+        """
+        Отрисовывает яблоко на игровом поле.
+        """
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
+
 
 
 class Snake(GameObject):
