@@ -173,9 +173,9 @@ def handle_keys(game_object):
 
 def main():
     """Запускает основной цикл игры"""
-    Инициализация PyGame:
+    # Инициализация PyGame:
     pygame.init()
-    Тут нужно создать экземпляры классов.
+    # Тут нужно создать экземпляры классов.
     snake = Snake()
     apple = Apple()
     apple.draw()
