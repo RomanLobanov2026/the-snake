@@ -66,7 +66,7 @@ class Apple(GameObject):
         """
         Устанавливает яблоку случайную позицию на поле.
         """
-	pass
+	    pass
 
     def draw(self):
         """
