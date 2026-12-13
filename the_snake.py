@@ -1,3 +1,4 @@
+from random import randint
 import pygame
 
 # Константы для размеров поля и сетки:
@@ -44,7 +45,7 @@ class GameObject:
     def __init__(self, body_color=None):
         """Инициализация класса"""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-        self.body_color = None
+        self.body_color = body_color
 
     def draw(self):
         """Метод для отрисовки"""
@@ -63,8 +64,8 @@ class Apple(GameObject):
 
     def randomize_position(self, randint):
         """Устанавливает яблоку случайную позицию на поле"""
-        custom_x = random(0, GRID_WIDTH - 1) * GRID_SIZE
-        custom_y = random(0, GRID_HEIGHT - 1) * GRID_SIZE
+        custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
+        custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
 
 #    Метод draw класса Apple
@@ -125,9 +126,6 @@ class Snake(GameObject):
 
         # Отрисовка головы змейки
         head_rect = pygame.Rect(self.positions[0], (GRID_SIZE, GRID_SIZE))
-        print(type(self.positions[0]), self.positions[0])
-        print(type(GRID_SIZE), GRID_SIZE)
-        print(type(head_rect))
         pygame.draw.rect(screen, self.body_color, head_rect)
         pygame.draw.rect(screen, BORDER_COLOR, head_rect, 1)
 
@@ -164,25 +162,22 @@ def handle_keys(game_object):
 
 
 def main():
-    """Запускает основной цикл игры"""
+    """Запускает основной цикл игры."""
     # Инициализация PyGame:
     pygame.init()
     # Тут нужно создать экземпляры классов.
     snake = Snake()
     apple = Apple()
     apple.draw()
-
     while True:
         clock.tick(SPEED)
         handle_keys(snake)
         snake.update_direction()
         snake.move()
-
         if snake.get_head_position() in snake.positions[1:]:
             snake.reset()
             apple.randomize_position()
             apple.draw(screen)
-
         if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position(snake.positions)
