@@ -53,6 +53,7 @@ class GameObject:
 
 
 class Apple(GameObject):
+    """
     Яблоко, появляющееся на игровом поле.
     Наследует от GameObject.
     """
