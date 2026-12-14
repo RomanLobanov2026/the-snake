@@ -171,6 +171,7 @@ def main():
     apple.draw()
     while True:
         clock.tick(SPEED)
+        
         handle_keys(snake)
         snake.update_direction()
         snake.move()
