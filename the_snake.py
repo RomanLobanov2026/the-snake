@@ -60,9 +60,9 @@ class Apple(GameObject):
     def __init__(self):
         """Инициализирует яблоко"""
         super().__init__(APPLE_COLOR)
-        self.randomize_position()
+        self.randomize_position(randint)
 
-    def randomize_position(self, randint):
+    def randomize_position(self):
         """Устанавливает яблоку случайную позицию на поле"""
         custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
