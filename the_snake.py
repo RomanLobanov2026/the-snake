@@ -1,4 +1,5 @@
 from random import randint
+
 import pygame
 
 # Константы для размеров поля и сетки:
@@ -185,6 +186,8 @@ def main():
             apple.draw(screen)
         pygame.display.update()
         snake.draw(screen)
+
+
 
 
 if __name__ == '__main__':
