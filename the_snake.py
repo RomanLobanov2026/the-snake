@@ -68,6 +68,7 @@ class Apple(GameObject):
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
 
+
 #   Метод draw класса Apple
     def draw(self):
         """Отрисовка яблока"""
@@ -171,6 +172,8 @@ def main():
     apple.draw()
     while True:
         clock.tick(SPEED)
+
+        # Тут опишите основную логику игры.
         handle_keys(snake)
         snake.update_direction()
         snake.move()
