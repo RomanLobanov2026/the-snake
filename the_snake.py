@@ -62,7 +62,7 @@ class Apple(GameObject):
         super().__init__(APPLE_COLOR)
         self.randomize_position()
 
-    def randomize_position(self):
+    def randomize_position(self, randint):
         """Устанавливает яблоку случайную позицию на поле"""
         custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
@@ -170,8 +170,7 @@ def main():
     apple = Apple()
     apple.draw()
     while True:
-        clock.tick(SPEED)
-        
+        clock.tick(SPEED)   
         handle_keys(snake)
         snake.update_direction()
         snake.move()
