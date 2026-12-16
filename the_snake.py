@@ -70,7 +70,6 @@ class Apple(GameObject):
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
 
-
     #  Метод draw класса Apple
     def draw(self):
         """Отрисовка яблока."""
