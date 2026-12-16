@@ -1,3 +1,5 @@
+from random import choice, randint
+
 import pygame
 
 # Константы для размеров поля и сетки:
@@ -43,7 +45,7 @@ class GameObject:
 
     def __init__(self, body_color=None):
         """Инициализация класса"""
-        self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
+        self.position = ((SCREEN_WIDTH // 2), (SCREEN_HEIGHT // 2))
         self.body_color = body_color
 
     def draw(self):
@@ -69,6 +71,7 @@ class Apple(GameObject):
         self.position = (custom_x, custom_y)
 
 
+    
 #   Метод draw класса Apple
     def draw(self):
         """Отрисовка яблока."""
@@ -105,7 +108,6 @@ class Snake(GameObject):
             (head_y + dy * GRID_SIZE) % SCREEN_HEIGHT,
         )
         self.positions.insert(0, new_head)
-
         if len(self.positions) > self.length:
             self.last = self.positions.pop()
         else:
@@ -139,7 +141,7 @@ class Snake(GameObject):
         """Сбрасывает змейку в начальное состояние"""
         # Сбросить змейку в начальное состояние, повторно вызывая конструктор
         self.__init__()
-        self.direction = ([RIGHT, LEFT, UP, DOWN])
+        self.direction = choice([RIGHT, LEFT, UP, DOWN])
         # Очистить экран
         screen.fill(BOARD_BACKGROUND_COLOR)
 
@@ -170,23 +172,25 @@ def main():
     snake = Snake()
     apple = Apple()
     apple.draw()
+    
     while True:
         clock.tick(SPEED)
-
-        # Тут опишите основную логику игры.
         handle_keys(snake)
         snake.update_direction()
         snake.move()
+        
         if snake.get_head_position() in snake.positions[1:]:
             snake.reset()
-            apple.randomize_position()
-            apple.draw(screen)
+            apple.randomize_position(snake.positions)
+            apple.draw()
+            
         if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position(snake.positions)
-            apple.draw(screen)
+            apple.draw()
+        
         pygame.display.update()
-        snake.draw(screen)
+        snake.draw()
 
 
 if __name__ == '__main__':
