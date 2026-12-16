@@ -70,8 +70,7 @@ class Apple(GameObject):
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
         self.position = (custom_x, custom_y)
 
-
-    
+ 
 #   Метод draw класса Apple
     def draw(self):
         """Отрисовка яблока."""
@@ -178,17 +177,17 @@ def main():
         handle_keys(snake)
         snake.update_direction()
         snake.move()
-        
+    
         if snake.get_head_position() in snake.positions[1:]:
             snake.reset()
             apple.randomize_position(snake.positions)
             apple.draw()
-            
+         
         if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position(snake.positions)
             apple.draw()
-        
+
         pygame.display.update()
         snake.draw()
 
