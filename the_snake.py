@@ -182,7 +182,7 @@ def main():
             snake.reset()
             apple.randomize_position(snake.positions)
             apple.draw()
-     
+
         if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position(snake.positions)
