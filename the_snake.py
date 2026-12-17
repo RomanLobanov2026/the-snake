@@ -61,7 +61,7 @@ class Apple(GameObject):
     def __init__(self, occupied_positions=None):
         """Инициализирует яблоко"""
         super().__init__(body_color=APPLE_COLOR)
-        self.randomize_position(occupied_positions or [])
+        self.randomize_position(occupied_positions)
 
     def randomize_position(self):
         """Устанавливает яблоку случайную позицию на поле"""
@@ -70,7 +70,7 @@ class Apple(GameObject):
             custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
             custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE           
             self.position = (custom_x, custom_y)
-            if self.position not in occupied positions:
+            if self.position not in occupied_positions:
                 break
 
     #  Метод draw класса Apple
