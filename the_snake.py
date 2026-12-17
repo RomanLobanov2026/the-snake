@@ -79,7 +79,7 @@ class Apple(GameObject):
         occupied_positions = occupied_positions or []
         while True:
             custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
-            custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE      
+            custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE     
             self.position = (custom_x, custom_y)
             if self.position not in occupied_positions:
                 break
