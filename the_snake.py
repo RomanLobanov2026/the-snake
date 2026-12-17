@@ -54,9 +54,9 @@ class GameObject:
 
 
 class Apple(GameObject):
-    """
-    Яблоко, появляющееся на игровом поле.
-    Наследует от GameObject.
+    """Дочерний класс класса GameObject.
+    
+    который описывает состояние "яблок" на игровом поле.
     """
 
     def __init__(self, snake_positions):
