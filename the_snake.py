@@ -59,7 +59,7 @@ class Apple(GameObject):
     Наследует от GameObject.
     """
 
-    def __init__(self):
+    def __init__(self, snake_positions):
         """Инициализирует яблоко"""
         super().__init__(APPLE_COLOR)
         self.randomize_position()
