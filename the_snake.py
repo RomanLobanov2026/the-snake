@@ -55,7 +55,7 @@ class GameObject:
 
 class Apple(GameObject):
     """Дочерний класс класса GameObject.
-    
+
     который описывает состояние "яблок" на игровом поле.
     """
 
