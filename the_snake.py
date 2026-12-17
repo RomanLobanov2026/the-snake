@@ -50,10 +50,7 @@ class GameObject:
 
     def draw(self):
         """Метод для отрисовки"""
-    def attack(self):
-        raise NotImplementedError(
-            f"{type(self).__name__} должен реализовать свой метод attack()"
-        )
+        pass
 
 
 class Apple(GameObject):
